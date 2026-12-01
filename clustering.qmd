@@ -120,7 +120,7 @@ ggplot(mydata,
 An OLS analysis indicates that there is a statistically significant association of $x$ and $y$.
 
 ```{stata, collectcode=TRUE}
-#| echo: false
+*| echo: false
 
 use clustered_data.dta, clear
 
@@ -137,7 +137,7 @@ etable, estimates(OLS1) cstat(_r_b) showstars showstarsnote column(estimate)
 In contrast, an MLM analysis (correctly) finds that there is no statistically significant association of $x$ and $y$.
 
 ```{stata, collectcode=TRUE}
-#| echo: false
+*| echo: false
 
 use clustered_data.dta, clear
 
@@ -152,7 +152,7 @@ etable, estimates(MLM1) cstat(_r_b) showstars showstarsnote column(estimate)
 ### Compare OLS and MLM
 
 ```{stata}
-#| echo: false
+*| echo: false
 
 etable, estimates(OLS1 MLM1) ///
 cstat(_r_b) showstars showstarsnote column(estimate)

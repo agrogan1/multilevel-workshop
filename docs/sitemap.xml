@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agrogan1.github.io/multilevel-workshop/index.html</loc>
-    <lastmod>2026-05-15T14:59:17.778Z</lastmod>
+    <lastmod>2026-12-01T15:19:19.506Z</lastmod>
+  </url>
+  <url>
+    <loc>https://agrogan1.github.io/multilevel-workshop/simulated-multilevel-data.html</loc>
+    <lastmod>2026-12-01T15:19:30.979Z</lastmod>
   </url>
   <url>
     <loc>https://agrogan1.github.io/multilevel-workshop/clustering.html</loc>
-    <lastmod>2026-01-12T19:00:56.859Z</lastmod>
+    <lastmod>2026-12-01T15:23:24.038Z</lastmod>
   </url>
   <url>
     <loc>https://agrogan1.github.io/multilevel-workshop/multilevel-structure.html</loc>
@@ -30,6 +34,6 @@
   </url>
   <url>
     <loc>https://agrogan1.github.io/multilevel-workshop/Multilevel-Workshop.pdf</loc>
-    <lastmod>2026-09-16T22:34:38.769Z</lastmod>
+    <lastmod>2026-12-01T15:24:18.037Z</lastmod>
   </url>
 </urlset>

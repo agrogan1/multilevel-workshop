@@ -1,10 +1,10 @@
-> "Listening to the world. Well, I did that, and I still do it. I still do it." [Mary Oliver in @Oliver2015]
-
 # Introduction
+
+> "Listening to the world. Well, I did that, and I still do it. I still do it." [Mary Oliver in @Oliver2015]
 
 This site contains materials for a workshop on multilevel modeling.
 
-## Background
+# Background
 
 Multilevel models are useful when you have data that are nested or clustered inside social units such as schools, neighborhoods, states, or countries.
 
@@ -21,120 +21,5 @@ Multilevel models may improve one's statistical inferences in two important subs
 
 * Multilevel models adjust standard errors for clustering, and thus calculate appropriate p values. Failure to use a model that accounts for the clustering in the data may lead to improperly calculated standard errors and p values, possibly leading to false attributions of statistical significance (false positives) (see @sec-clustering).
 * Multilevel models adjust regression coefficients ($\beta$'s) for the presence of clustering. Failure to use a model that accounts for the clustering in the data may lead to improperly calculated regression coefficients ($\beta$'s) which may have the wrong magnitude, the wrong statistical significance, and even the wrong sign (see @sec-multilevelstructure).
-
 :::
-
-## Simulated Multilevel Data
-
-The data used in these workshop materials are *simulated* data on parents, children and families. The data are simulated to come from 30 hypothetical countries around the world. These are the same data used and discussed in my book *[Multilevel Thinking: Discovering Variation, Universals, and Particulars in Cross-Cultural Research](https://academic.oup.com/book/60530)*.
-
-There are two versions of the data: a *cross-sectional* data set from a single point in time; a *longitudinal* version of the data spanning several time points.
-
-::: {.callout-note collapse="true"}
-### The Data Can Be Downloaded Here:
-
-* [Cross Sectional Data](https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_data.dta)
-* [Longitudinal Data](https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_longitudinal_data.dta)
-:::
-
-```{r}
-#| label: fig-globe
-#| fig-cap: "Countries of the World"
-#| warning: false
-#| echo: false
-#| fig-height: 3
-
-if (knitr::is_html_output()) {
-
-library(plotly)
-  
-library(dplyr)
-
-# plot_geo() %>%
-#   layout(title = "", 
-#          geo = list(projection = list(type = 'orthographic'),
-#                     showland = TRUE,  
-#                     landcolor = toRGB("#1CABE2"),
-#                     showcountries = TRUE,
-#                     showocean = FALSE, 
-#                     oceancolor = "LightBlue",
-#                     lataxis = list(showgrid = TRUE,
-#                                    gridcolor = toRGB("black")),
-#                     lonaxis = list(showgrid = TRUE,
-#                                    gridcolor = toRGB("black"))))
-
-# df <- read.csv("2014_world_gdp_with_codes.csv")
- 
-mymap <- plot_geo() %>%
-  layout(geo = list(showland = TRUE, # show land
-                    landcolor = toRGB("lightgrey"), # land color
-                    showcountries = TRUE, # show countries
-                    showocean = FALSE, # show ocean
-                    oceancolor = "royalblue", # ocean color
-                    lataxis = list(showgrid = TRUE, # latitude options
-                                   gridcolor = toRGB("grey")),
-                    lonaxis = list(showgrid = TRUE, # longitude options
-                                   gridcolor = toRGB("grey")))) 
-
-# mymap # replay
-
-m <- list(
-  l = 0,
-  r = 0,
-  b = 0,
-  t = 0,
-  pad = 3)
-
-myglobe <- mymap %>% 
-  layout(geo = list(projection = list(type = 'orthographic',
-                                      rotation = list(lon = -45,
-                                    lat = 10,
-                                    roll = 0))),
-         margin = m) %>% 
-  config(displayModeBar = FALSE)
-
-myglobe # replay
-}
-
-```
-
-```{r}
-#| echo: false
-#| tbl-cap: "Variables in Simulated Multilevel Data"
-#| label: tbl-describe
-
-library(haven)
-
-library(labelled)
-
-library(pander)
-
-library(dplyr)
-
-simulated_multilevel_data <- read_dta("simulated_multilevel_data.dta")
-
-pander(labelled::look_for(simulated_multilevel_data)[1:3])
-
-```
-
-```{r}
-#| echo: false
-#| tbl-cap: "Sample Data From Simulated Multilevel Data"
-#| label: tbl-head
-
-panderOptions('table.split.table', Inf) # pander table width
-
-simulated_multilevel_data %>% 
-  # select(country, HDI, identity, intervention,
-  #        physical_punishment, warmth, outcome) %>%
-  slice_sample(n=5) %>% 
-  pander()
-
-```
-
-
-
-
-
-
 

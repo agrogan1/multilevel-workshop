@@ -19,6 +19,7 @@ book:
   sharing: [facebook, linkedin]
   chapters:
     - index.qmd
+    - simulated-multilevel-data.qmd
     - clustering.qmd
     - multilevel-structure.qmd
     - multilevel-workshop.qmd
