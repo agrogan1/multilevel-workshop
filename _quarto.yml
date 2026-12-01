@@ -34,6 +34,8 @@ citation:
 
 bibliography: multilevel-workshop.bib
 
+csl: apa.csl
+
 google-scholar: true
 
 prefer-html: true
