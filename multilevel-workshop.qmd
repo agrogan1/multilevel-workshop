@@ -285,6 +285,7 @@ graph export spagplot2.png, width(1000) replace
 ```
 
 ![Alternate Plot of Outcome by Time by Individual; First 10 Observations](spagplot2.png){width=50%}
+
 #### R
 
 :::
