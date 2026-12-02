@@ -9,8 +9,8 @@ library(Statamarkdown)
 ```
 
 ```{stata, collectcode=TRUE}
-#| echo: false
-#| output: false
+*| echo: false
+*| output: false
 
 clear all
 

@@ -124,7 +124,7 @@ p0 +
 The OLS model with only *x* as a covariate is not aware of the grouped structure of the data, and the coefficient for *x* reflects this.
 
 ```{stata, collectcode=TRUE}
-#| echo: false
+*| echo: false
 
 use multilevel_structure.dta, clear
 
@@ -141,7 +141,7 @@ etable, estimates(OLS2) cstat(_r_b) showstars showstarsnote column(estimate)
 The multilevel model is aware of the grouped structure of the data, and the coefficient for *x* reflects this.
 
 ```{stata, collectcode=TRUE}
-#| echo: false
+*| echo: false
 
 use multilevel_structure.dta, clear
 
@@ -156,7 +156,7 @@ etable, estimates(MLM2) cstat(_r_b) showstars showstarsnote column(estimate)
 ### Compare The Models
 
 ```{stata}
-#| echo: false
+*| echo: false
 
 etable, estimates(OLS2 MLM2) ///
 cstat(_r_b) showstars showstarsnote column(estimate)
