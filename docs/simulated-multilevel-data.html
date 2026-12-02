@@ -408,8 +408,17 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">2.1</span> Introduction</a></li>
+  <li><a href="#map" id="toc-map" class="nav-link" data-scroll-target="#map"><span class="header-section-number">2.2</span> Map</a></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables"><span class="header-section-number">2.3</span> Variables</a></li>
+  <li><a href="#sample-data" id="toc-sample-data" class="nav-link" data-scroll-target="#sample-data"><span class="header-section-number">2.4</span> Sample Data</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/agrogan1/multilevel-workshop/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -434,6 +443,8 @@ window.Quarto = {
 </header>
 
 
+<section id="introduction" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">2.1</span> Introduction</h2>
 <p>The data used in these workshop materials are <em>simulated</em> data on parents, children and families. The data are simulated to come from 30 hypothetical countries around the world. These are the same data used and discussed in my book <em><a href="https://academic.oup.com/book/60530">Multilevel Thinking: Discovering Variation, Universals, and Particulars in Cross-Cultural Research</a></em>.</p>
 <p>There are two versions of the data: a <em>cross-sectional</em> data set from a single point in time; a <em>longitudinal</em> version of the data spanning several time points.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -455,12 +466,15 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="map" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="map"><span class="header-section-number">2.2</span> Map</h2>
 <div class="cell">
 <div id="fig-globe" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-globe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-75fd4e70987a70c824ed" style="width:100%;height:278px;"></div>
-<script type="application/json" data-for="htmlwidget-75fd4e70987a70c824ed">{"x":{"visdat":{"5c6977f04eea":["function () ","plotlyVisDat"]},"cur_data":"5c6977f04eea","attrs":{"5c6977f04eea":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":0,"l":0,"t":0,"r":0,"pad":3},"mapType":"geo","geo":{"domain":{"x":[0,1],"y":[0,1]},"showland":true,"landcolor":"rgba(211,211,211,1)","showcountries":true,"showocean":false,"oceancolor":"royalblue","lataxis":{"showgrid":true,"gridcolor":"rgba(190,190,190,1)"},"lonaxis":{"showgrid":true,"gridcolor":"rgba(190,190,190,1)"},"projection":{"type":"orthographic","rotation":{"lon":-45,"lat":10,"roll":0}}},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"line":{"color":"rgba(31,119,180,1)"},"geo":"geo","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-cbb99b184ec1328572d7" style="width:100%;height:278px;"></div>
+<script type="application/json" data-for="htmlwidget-cbb99b184ec1328572d7">{"x":{"visdat":{"65d44e5bc3d9":["function () ","plotlyVisDat"]},"cur_data":"65d44e5bc3d9","attrs":{"65d44e5bc3d9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":0,"l":0,"t":0,"r":0,"pad":3},"mapType":"geo","geo":{"domain":{"x":[0,1],"y":[0,1]},"showland":true,"landcolor":"rgba(211,211,211,1)","showcountries":true,"showocean":false,"oceancolor":"royalblue","lataxis":{"showgrid":true,"gridcolor":"rgba(190,190,190,1)"},"lonaxis":{"showgrid":true,"gridcolor":"rgba(190,190,190,1)"},"projection":{"type":"orthographic","rotation":{"lon":-45,"lat":10,"roll":0}}},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"line":{"color":"rgba(31,119,180,1)"},"geo":"geo","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-globe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.1: Countries of the World
@@ -468,6 +482,9 @@ Figure&nbsp;2.1: Countries of the World
 </figure>
 </div>
 </div>
+</section>
+<section id="variables" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="variables"><span class="header-section-number">2.3</span> Variables</h2>
 <div class="cell">
 <div id="tbl-describe" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -542,6 +559,9 @@ Table&nbsp;2.1: Variables in Simulated Multilevel Data
 </figure>
 </div>
 </div>
+</section>
+<section id="sample-data" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sample-data"><span class="header-section-number">2.4</span> Sample Data</h2>
 <div class="cell">
 <div id="tbl-head" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -577,59 +597,59 @@ Table&nbsp;2.2: Sample Data From Simulated Multilevel Data
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">15</td>
-<td style="text-align: center;">77</td>
-<td style="text-align: center;">44</td>
-<td style="text-align: center;">15.44</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">23.52</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">52.12</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">47.46</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">26</td>
-<td style="text-align: center;">71</td>
-<td style="text-align: center;">27</td>
-<td style="text-align: center;">26.27</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">56.66</td>
-</tr>
-<tr class="odd">
 <td style="text-align: center;">18</td>
 <td style="text-align: center;">33</td>
-<td style="text-align: center;">56</td>
-<td style="text-align: center;">18.56</td>
+<td style="text-align: center;">85</td>
+<td style="text-align: center;">18.85</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">7.22</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">3</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">47.75</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">51.9</td>
 </tr>
 <tr class="even">
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;">19.51</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
 <td style="text-align: center;">3</td>
-<td style="text-align: center;">52</td>
-<td style="text-align: center;">32</td>
-<td style="text-align: center;">3.32</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">51.94</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">27.33</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">5</td>
-<td style="text-align: center;">61.22</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">22</td>
-<td style="text-align: center;">86</td>
-<td style="text-align: center;">24</td>
-<td style="text-align: center;">22.24</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">70.88</td>
+<td style="text-align: center;">46.31</td>
 </tr>
 </tbody>
 </table>
@@ -640,6 +660,7 @@ Table&nbsp;2.2: Sample Data From Simulated Multilevel Data
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1183,4 +1204,4 @@ Table&nbsp;2.2: Sample Data From Simulated Multilevel Data
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/agrogan1/multilevel-workshop/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/agrogan1/multilevel-workshop/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

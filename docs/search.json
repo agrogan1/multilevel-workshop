@@ -14,7 +14,47 @@
     "href": "simulated-multilevel-data.html",
     "title": "2  Simulated Multilevel Data",
     "section": "",
-    "text": "The data used in these workshop materials are simulated data on parents, children and families. The data are simulated to come from 30 hypothetical countries around the world. These are the same data used and discussed in my book Multilevel Thinking: Discovering Variation, Universals, and Particulars in Cross-Cultural Research.\nThere are two versions of the data: a cross-sectional data set from a single point in time; a longitudinal version of the data spanning several time points.\n\n\n\n\n\n\nNoteThe Data Can Be Downloaded Here:\n\n\n\n\n\n\nCross Sectional Data\nLongitudinal Data\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2.1: Countries of the World\n\n\n\n\n\n\n\n\nTable 2.1: Variables in Simulated Multilevel Data\n\n\n\n\n\n\n\n\n\n\n\npos\nvariable\nlabel\n\n\n\n\n1\ncountry\ncountry id\n\n\n2\nHDI\nHuman Development Index\n\n\n3\nfamily\nfamily id\n\n\n4\nid\nunique country family id\n\n\n5\nidentity\nhypothetical identity group variable\n\n\n6\nintervention\nrecieved intervention\n\n\n7\nphysical_punishment\nphysical punishment in past week\n\n\n8\nwarmth\nparental warmth in past week\n\n\n9\noutcome\nbeneficial outcome\n\n\n\n\n\n\n\n\n\n\n\n\nTable 2.2: Sample Data From Simulated Multilevel Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncountry\nHDI\nfamily\nid\nidentity\nintervention\nphysical_punishment\nwarmth\noutcome\n\n\n\n\n15\n77\n44\n15.44\n1\n1\n3\n4\n52.12\n\n\n26\n71\n27\n26.27\n1\n1\n4\n7\n56.66\n\n\n18\n33\n56\n18.56\n0\n0\n3\n1\n47.75\n\n\n3\n52\n32\n3.32\n0\n0\n4\n5\n61.22\n\n\n22\n86\n24\n22.24\n1\n1\n2\n4\n70.88",
+    "text": "2.1 Introduction\nThe data used in these workshop materials are simulated data on parents, children and families. The data are simulated to come from 30 hypothetical countries around the world. These are the same data used and discussed in my book Multilevel Thinking: Discovering Variation, Universals, and Particulars in Cross-Cultural Research.\nThere are two versions of the data: a cross-sectional data set from a single point in time; a longitudinal version of the data spanning several time points.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulated Multilevel Data</span>"
+    ]
+  },
+  {
+    "objectID": "simulated-multilevel-data.html#introduction",
+    "href": "simulated-multilevel-data.html#introduction",
+    "title": "2  Simulated Multilevel Data",
+    "section": "",
+    "text": "NoteThe Data Can Be Downloaded Here:\n\n\n\n\n\n\nCross Sectional Data\nLongitudinal Data",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulated Multilevel Data</span>"
+    ]
+  },
+  {
+    "objectID": "simulated-multilevel-data.html#map",
+    "href": "simulated-multilevel-data.html#map",
+    "title": "2  Simulated Multilevel Data",
+    "section": "2.2 Map",
+    "text": "2.2 Map\n\n\n\n\n\n\n\n\nFigure 2.1: Countries of the World",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulated Multilevel Data</span>"
+    ]
+  },
+  {
+    "objectID": "simulated-multilevel-data.html#variables",
+    "href": "simulated-multilevel-data.html#variables",
+    "title": "2  Simulated Multilevel Data",
+    "section": "2.3 Variables",
+    "text": "2.3 Variables\n\n\n\n\nTable 2.1: Variables in Simulated Multilevel Data\n\n\n\n\n\n\n\n\n\n\n\npos\nvariable\nlabel\n\n\n\n\n1\ncountry\ncountry id\n\n\n2\nHDI\nHuman Development Index\n\n\n3\nfamily\nfamily id\n\n\n4\nid\nunique country family id\n\n\n5\nidentity\nhypothetical identity group variable\n\n\n6\nintervention\nrecieved intervention\n\n\n7\nphysical_punishment\nphysical punishment in past week\n\n\n8\nwarmth\nparental warmth in past week\n\n\n9\noutcome\nbeneficial outcome",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulated Multilevel Data</span>"
+    ]
+  },
+  {
+    "objectID": "simulated-multilevel-data.html#sample-data",
+    "href": "simulated-multilevel-data.html#sample-data",
+    "title": "2  Simulated Multilevel Data",
+    "section": "2.4 Sample Data",
+    "text": "2.4 Sample Data\n\n\n\n\nTable 2.2: Sample Data From Simulated Multilevel Data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncountry\nHDI\nfamily\nid\nidentity\nintervention\nphysical_punishment\nwarmth\noutcome\n\n\n\n\n23\n73\n52\n23.52\n1\n1\n3\n5\n47.46\n\n\n18\n33\n85\n18.85\n0\n1\n4\n6\n54\n\n\n7\n73\n22\n7.22\n0\n0\n3\n4\n51.9\n\n\n19\n72\n51\n19.51\n1\n1\n3\n3\n51.94\n\n\n27\n43\n33\n27.33\n0\n0\n4\n5\n46.31",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simulated Multilevel Data</span>"
     ]
