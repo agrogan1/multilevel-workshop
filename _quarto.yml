@@ -23,7 +23,6 @@ book:
     - clustering.qmd
     - multilevel-structure.qmd
     - multilevel-workshop.qmd
-    - multilevel-workshop2.qmd
     - references.qmd
     - license-and-citation.qmd
   navbar:
