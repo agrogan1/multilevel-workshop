@@ -46,6 +46,7 @@ format:
       light: [yeti, theme-light.scss]
       dark: vapor
     css: multilevel-workshop.css
+    highlight-style: haddock
     lightbox: true
     execute:
       echo: true
