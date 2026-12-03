@@ -261,7 +261,7 @@
 
 \title{Multilevel Workshop}
 \author{Andrew Grogan-Kaylor}
-\date{2026-12-02}
+\date{2026-12-03}
 \begin{document}
 \maketitle
 
@@ -820,18 +820,64 @@ outcome & 0 & 1 & 52.43 & 6.53 & 29.61 & 48.02 & 52.45 & 56.86 & 74.84 &
 
 \subsection{Spaghetti Plot}\label{spaghetti-plot}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Key Idea}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+A spaghetti plot is an illustration of linear relationships across Level
+2 units, in this case the relationship of parental \texttt{warmth} and
+\texttt{outcome} across \texttt{country}.
+
+\end{tcolorbox}
+
 \subsubsection{Stata}
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{spagplot outcome warmth, id(country) }\DecValTok{scheme}\NormalTok{(stcolor)}
 
-\KeywordTok{graph} \KeywordTok{export}\NormalTok{ spagplot1.png, }\KeywordTok{width}\NormalTok{(1000) }\KeywordTok{replace}
+\KeywordTok{graph} \KeywordTok{export}\NormalTok{ spagplot1.png, }\KeywordTok{width}\NormalTok{(2000) }\KeywordTok{replace}
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio,alt={Spaghetti Plot of Outcome by Warmth by Country}]{spagplot1.png}
-\#\#\#\# R
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{spagplot1.png}
+
+}
+
+\caption{Spaghetti Plot of Outcome by Warmth by Country}
+
+\end{figure}%
+
+\subsubsection{R}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(simulated\_multilevel\_data,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ warmth,}
+           \AttributeTok{y =}\NormalTok{ outcome)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{group =}\NormalTok{ country, }\CommentTok{\# country specific lines}
+                  \AttributeTok{color =}\NormalTok{ country), }
+              \AttributeTok{method =} \StringTok{"lm"}\NormalTok{,}
+              \AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }
+              \AttributeTok{size =} \DecValTok{3}\NormalTok{,}
+              \AttributeTok{color =} \StringTok{"red"}\NormalTok{,}
+              \AttributeTok{SE =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}  \CommentTok{\# overall line}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"none"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{multilevel-workshop_files/figure-pdf/unnamed-chunk-9-1.pdf}}
+
+}
+
+\caption{Spaghetti Plot of Outcome by Warmth by Country}
+
+\end{figure}%
 
 \begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Random Slopes and Random Intercepts}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
 
@@ -1134,6 +1180,14 @@ HDI         -0.943 -0.006  0.009 -0.001  0.000
 
 \subsubsection{R}
 
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(haven)}
+
+\NormalTok{simulated\_multilevel\_longitudinal\_data }\OtherTok{\textless{}{-}} \FunctionTok{read\_dta}\NormalTok{(}\StringTok{"simulated\_multilevel\_longitudinal\_data.dta"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
 \subsection{The Equation}\label{the-equation-1}
 
 \begin{equation}\protect\phantomsection\label{eq-longitudinal}{\begin{aligned}
@@ -1172,25 +1226,133 @@ physical_p~t |      9,000    2.485333    1.373639          0          5
 
 \subsubsection{R}
 
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{skimr}\SpecialCharTok{::}\FunctionTok{skim}\NormalTok{(simulated\_multilevel\_longitudinal\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Variable type: character}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1944}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1389}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1944}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0556}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0556}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1528}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+max
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+empty
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_unique
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+whitespace
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+id & 0 & 1 & 3 & 6 & 0 & 3000 & 0 \\
+\end{longtable}
+}
+
+\textbf{Variable type: numeric}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.2151}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1075}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1505}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0753}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0645}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p25
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p50
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p75
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hist
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+country & 0 & 1 & 15.50 & 8.66 & 1.00 & 8.00 & 15.50 & 23.00 & 30.00 &
+▇▇▇▇▇ \\
+HDI & 0 & 1 & 64.77 & 17.24 & 33.00 & 53.00 & 70.00 & 81.00 & 87.00 &
+▅▂▅▇▇ \\
+family & 0 & 1 & 50.50 & 28.87 & 1.00 & 25.75 & 50.50 & 75.25 & 100.00 &
+▇▇▇▇▇ \\
+identity & 0 & 1 & 0.50 & 0.50 & 0.00 & 0.00 & 0.00 & 1.00 & 1.00 &
+▇▁▁▁▇ \\
+intervention & 0 & 1 & 0.48 & 0.50 & 0.00 & 0.00 & 0.00 & 1.00 & 1.00 &
+▇▁▁▁▇ \\
+t & 0 & 1 & 2.00 & 0.82 & 1.00 & 1.00 & 2.00 & 3.00 & 3.00 & ▇▁▇▁▇ \\
+physical\_punishment & 0 & 1 & 2.49 & 1.37 & 0.00 & 1.00 & 2.00 & 3.00 &
+5.00 & ▇▇▇▅▂ \\
+warmth & 0 & 1 & 3.51 & 1.88 & 0.00 & 2.00 & 4.00 & 5.00 & 7.00 &
+▃▃▇▅▃ \\
+outcome & 0 & 1 & 53.38 & 6.57 & 29.61 & 48.93 & 53.39 & 57.75 & 79.02 &
+▁▃▇▂▁ \\
+\end{longtable}
+}
+
 \subsection{Alternate Plot}\label{alternate-plot}
 
 \subsubsection{Stata}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\KeywordTok{encode}\NormalTok{ id, }\KeywordTok{generate}\NormalTok{(idNUMERIC) }\CommentTok{// numeric version of id}
-    
-\NormalTok{* spagplot outcome t }\KeywordTok{if}\NormalTok{ idNUMERIC \textless{}= 10, id(idNUMERIC) }\DecValTok{scheme}\NormalTok{(stcolor)}
-    
-\KeywordTok{twoway}\NormalTok{ (}\KeywordTok{lfit}\NormalTok{ outcome t) (}\KeywordTok{scatter}\NormalTok{ outcome t) }\KeywordTok{if}\NormalTok{ idNUMERIC \textless{}= 10, }\KeywordTok{by}\NormalTok{(idNUMERIC) }\DecValTok{scheme}\NormalTok{(stcolor)}
+\NormalTok{mark mysubset }\KeywordTok{in}\NormalTok{ 1/30 }\CommentTok{// mark observations for inclusion }
 
-\KeywordTok{graph} \KeywordTok{export}\NormalTok{ spagplot2.png, }\KeywordTok{width}\NormalTok{(1000) }\KeywordTok{replace}
+\KeywordTok{twoway}\NormalTok{ (}\KeywordTok{scatter}\NormalTok{ outcome t) }\CommentTok{///}
+\NormalTok{(}\KeywordTok{lfit}\NormalTok{ outcome t) }\CommentTok{///}
+\KeywordTok{if}\NormalTok{ mysubset == 1, }\CommentTok{///}
+\KeywordTok{by}\NormalTok{(id) }\DecValTok{scheme}\NormalTok{(stcolor)}
+
+\KeywordTok{graph} \KeywordTok{export}\NormalTok{ spagplot2.png, }\KeywordTok{width}\NormalTok{(2000) }\KeywordTok{replace}
 \end{Highlighting}
 \end{Shaded}
 
 \begin{figure}[H]
 
-{\centering \includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{spagplot2.png}
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{spagplot2.png}
 
 }
 
@@ -1200,6 +1362,23 @@ Observations}
 \end{figure}%
 
 \subsubsection{R}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mysubset }\OtherTok{\textless{}{-}}\NormalTok{ simulated\_multilevel\_longitudinal\_data[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{30}\NormalTok{,] }\CommentTok{\# rows 1 to 30}
+
+\FunctionTok{ggplot}\NormalTok{(mysubset, }
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ t,}
+           \AttributeTok{y =}\NormalTok{ outcome)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{,}
+              \AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{xlim}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{id)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{multilevel-workshop_files/figure-pdf/unnamed-chunk-21-1.pdf}}
 
 \subsection{Unconditional Model}\label{unconditional-model-1}
 
@@ -1310,313 +1489,7 @@ Note: LR test is conservative and provided only for reference.
 
 \subsubsection{R}
 
-\subsection{Nice Table of Results}\label{nice-table-of-results}
-
-\subsubsection{Stata}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\NormalTok{etable, }\KeywordTok{estimates}\NormalTok{(crosssectional longitudinal) }\CommentTok{///}
-\NormalTok{showstars showstarsnote }\CommentTok{/// show stars and note}
-\NormalTok{column(estimate) }\CommentTok{// column is modelname}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-                                     crosssectional longitudinal
-----------------------------------------------------------------
-parental warmth in past week             0.835 **      0.913 ** 
-                                       (0.064)       (0.042)    
-physical punishment in past week        -0.992 **     -1.008 ** 
-                                       (0.080)       (0.050)    
-hypothetical identity group variable    -0.300                  
-                                       (0.217)                  
-recieved intervention                                           
-  1                                      0.640 **      0.859 ** 
-                                       (0.217)       (0.152)    
-Human Development Index                 -0.003        -0.001    
-                                       (0.020)       (0.020)    
-time                                                   0.944 ** 
-                                                     (0.066)    
-hypothetical identity group variable                            
-  1                                                   -0.128    
-                                                     (0.152)    
-Intercept                               52.000 **     50.467 ** 
-                                       (1.371)       (1.338)    
-var(warmth)                              0.023         0.011    
-                                       (0.026)       (0.013)    
-var(_cons)                               2.964         3.167    
-                                       (0.974)       (0.915)    
-var(e)                                  34.975        26.027    
-                                       (0.910)       (0.475)    
-var(_cons)                                             8.387    
-                                                     (0.472)    
-var(t)                                                 0.000    
-                                                     (0.000)    
-Number of observations                    3000          9000    
-----------------------------------------------------------------
-** p<.01, * p<.05
-\end{verbatim}
-
-\subsubsection{}
-
 \section{QUESTIONS???}\label{majorsection}
-
-\bookmarksetup{startatroot}
-
-\chapter{Cross-Classified Models}\label{cross-classified-models}
-
-\section{Introduction}\label{introduction-3}
-
-A two level multilevel model imagines that \emph{Level 1} units are
-nested in \emph{Level 2} units. A three level multilevel model imagines
-that \emph{Level 1} units are nested in \emph{Level 2} units, which are
-in turn nested in \emph{Level 3} units.
-
-A cross-classified model imagines that the nesting is not hierarchical,
-but rather that there are two sets of clusters or nestings which
-overlap, but are not hierarchical.
-
-\section{Get Data}\label{get-data-2}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\KeywordTok{use} \StringTok{"simulated\_multilevel\_longitudinal\_data.dta"}\NormalTok{, }\KeywordTok{clear}
-\end{Highlighting}
-\end{Shaded}
-
-\section{Cross Classified Model}\label{cross-classified-model}
-
-We can treat these random effects as being \emph{cross classified}.
-
-This might be useful if we had data where individuals lived in different
-countries at different times.
-
-However, because \texttt{id} is in fact nested inside \texttt{country},
-in this case, estimating the random effects as cross classified will be
-more time consuming, but will give us equivalent results to a three
-level model.
-
-\subsection{Standard (Less Computationally Efficient)
-Syntax}\label{standard-less-computationally-efficient-syntax}
-
-The below syntax will take a very long time to run with the full sample,
-and thus we have commented it out.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-    
-\NormalTok{* mixed outcome t warmth physical\_punishment || }\DataTypeTok{\_all}\NormalTok{: R.country || }\DataTypeTok{\_all}\NormalTok{: R.id}
-    
-\NormalTok{* }\KeywordTok{est} \KeywordTok{store}\NormalTok{ crossed1}
-\end{Highlighting}
-\end{Shaded}
-
-The documentation notes that we can use a \emph{much} more
-computationally efficient version of the above command, which is what we
-do in these notes. The user can verify that both versions of the command
-will produce equivalent results.
-
-In fact, at the end of handout we verify the similarity of both sets of
-syntax using a random sample.
-
-\subsection{Cross Classified With Computationally Efficient
-Syntax}\label{cross-classified-with-computationally-efficient-syntax}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\NormalTok{mixed outcome t warmth physical\_punishment || }\DataTypeTok{\_all}\NormalTok{: R.country || id:}
-    
-\KeywordTok{est} \KeywordTok{store}\NormalTok{ crossed2 }\CommentTok{// store crossed effects result}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-Performing EM optimization ...
-
-Performing gradient-based optimization: 
-Iteration 0:  Log likelihood = -28516.314  
-Iteration 1:  Log likelihood = -28516.277  
-Iteration 2:  Log likelihood = -28516.277  
-
-Computing standard errors ...
-
-Mixed-effects ML regression                            Number of obs =   9,000
-
-        Grouping information
-        -------------------------------------------------------------
-                        |     No. of       Observations per group
-         Group variable |     groups    Minimum    Average    Maximum
-        ----------------+--------------------------------------------
-                   _all |          1      9,000    9,000.0      9,000
-                     id |      3,000          3        3.0          3
-        -------------------------------------------------------------
-
-                                                       Wald chi2(3)  = 1168.69
-Log likelihood = -28516.277                            Prob > chi2   =  0.0000
-
-----------------------------------------------------------------------------------
-         outcome | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
------------------+----------------------------------------------------------------
-               t |   .9434605    .065866    14.32   0.000     .8143654    1.072556
-          warmth |   .9053924   .0380439    23.80   0.000     .8308277    .9799572
-physical_punis~t |  -1.014385   .0499354   -20.31   0.000    -1.112257    -.916514
-           _cons |    50.8301   .4123007   123.28   0.000       50.022    51.63819
-----------------------------------------------------------------------------------
-
-------------------------------------------------------------------------------
-  Random-effects parameters  |   Estimate   Std. err.     [95% conf. interval]
------------------------------+------------------------------------------------
-_all: Identity               |
-              var(R.country) |   3.429974    .930313      2.015668    5.836634
------------------------------+------------------------------------------------
-id: Identity                 |
-                  var(_cons) |   8.608872   .4757699      7.725107     9.59374
------------------------------+------------------------------------------------
-               var(Residual) |   26.02862   .4752444      25.11363    26.97695
-------------------------------------------------------------------------------
-LR test vs. linear model: chi2(2) = 1260.84               Prob > chi2 = 0.0000
-
-Note: LR test is conservative and provided only for reference.
-\end{verbatim}
-
-\section{Three Level Model}\label{three-level-model}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\NormalTok{mixed outcome t warmth physical\_punishment || country: || id:  }\CommentTok{// 3 level w/ random intercepts only}
-    
-\KeywordTok{est} \KeywordTok{store}\NormalTok{ threelevel }\CommentTok{// store random intercept model}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-Performing EM optimization ...
-
-Performing gradient-based optimization: 
-Iteration 0:  Log likelihood = -28516.314  
-Iteration 1:  Log likelihood = -28516.277  
-Iteration 2:  Log likelihood = -28516.277  
-
-Computing standard errors ...
-
-Mixed-effects ML regression                            Number of obs =   9,000
-
-        Grouping information
-        -------------------------------------------------------------
-                        |     No. of       Observations per group
-         Group variable |     groups    Minimum    Average    Maximum
-        ----------------+--------------------------------------------
-                country |         30        300      300.0        300
-                     id |      3,000          3        3.0          3
-        -------------------------------------------------------------
-
-                                                       Wald chi2(3)  = 1168.69
-Log likelihood = -28516.277                            Prob > chi2   =  0.0000
-
-----------------------------------------------------------------------------------
-         outcome | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
------------------+----------------------------------------------------------------
-               t |   .9434605    .065866    14.32   0.000     .8143654    1.072556
-          warmth |   .9053924   .0380439    23.80   0.000     .8308277    .9799572
-physical_punis~t |  -1.014385   .0499354   -20.31   0.000    -1.112257    -.916514
-           _cons |    50.8301   .4123007   123.28   0.000       50.022    51.63819
-----------------------------------------------------------------------------------
-
-------------------------------------------------------------------------------
-  Random-effects parameters  |   Estimate   Std. err.     [95% conf. interval]
------------------------------+------------------------------------------------
-country: Identity            |
-                  var(_cons) |   3.429974    .930313      2.015668    5.836634
------------------------------+------------------------------------------------
-id: Identity                 |
-                  var(_cons) |   8.608872   .4757699      7.725107     9.59374
------------------------------+------------------------------------------------
-               var(Residual) |   26.02862   .4752445      25.11363    26.97695
-------------------------------------------------------------------------------
-LR test vs. linear model: chi2(2) = 1260.84               Prob > chi2 = 0.0000
-
-Note: LR test is conservative and provided only for reference.
-\end{verbatim}
-
-\section{Nice Table of Results of Three Level and Cross Classified
-Model}\label{nice-table-of-results-of-three-level-and-cross-classified-model}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\NormalTok{etable, }\KeywordTok{estimates}\NormalTok{(threelevel crossed2), }\CommentTok{///}
-\NormalTok{showstars showstarsnote }\CommentTok{/// show stars and note}
-\NormalTok{column(estimate) }\CommentTok{// column is modelname}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-invalid 'showstars' 
-r(198);
-
-r(198);
-\end{verbatim}
-
-\section{Verification of Syntax Equivalence for Cross Classified
-Model}\label{verification-of-syntax-equivalence-for-cross-classified-model}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-
-\KeywordTok{keep} \KeywordTok{if} \KeywordTok{family}\NormalTok{ \textless{}= 5 }\CommentTok{// random sample of families}
-    
-\KeywordTok{quietly}\NormalTok{ mixed outcome t warmth physical\_punishment || }\DataTypeTok{\_all}\NormalTok{: R.country || }\DataTypeTok{\_all}\NormalTok{: R.id}
-    
-\KeywordTok{est} \KeywordTok{store}\NormalTok{ crossed1A }\CommentTok{// less efficient syntax}
-    
-\KeywordTok{quietly}\NormalTok{ mixed outcome t warmth physical\_punishment || }\DataTypeTok{\_all}\NormalTok{: R.country || id:}
-    
-\KeywordTok{est} \KeywordTok{store}\NormalTok{ crossed2A }\CommentTok{// more efficient syntax}
-    
-\NormalTok{etable, }\KeywordTok{estimates}\NormalTok{(crossed1A crossed2A) }\CommentTok{///}
-\NormalTok{showstars showstarsnote }\CommentTok{/// show stars and note}
-\NormalTok{column(estimate) }\CommentTok{// column is modelname}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-(8,550 observations deleted)
-
-
-
-
-
-
-------------------------------------------------------
-                                  crossed1A  crossed2A
-------------------------------------------------------
-time                               0.745 **   0.745 **
-                                 (0.281)    (0.281)   
-parental warmth in past week       0.871 **   0.871 **
-                                 (0.160)    (0.160)   
-physical punishment in past week  -1.262 **  -1.262 **
-                                 (0.206)    (0.206)   
-Intercept                         51.755 **  51.755 **
-                                 (1.009)    (1.009)   
-var(R.country)                     2.245      2.245   
-                                 (1.319)    (1.319)   
-var(R.id)                          5.425              
-                                 (1.843)              
-var(e)                            23.638     23.638   
-                                 (1.933)    (1.933)   
-var(_cons)                                    5.425   
-                                            (1.843)   
-Number of observations               450        450   
-------------------------------------------------------
-** p<.01, * p<.05
-\end{verbatim}
-
-\section{QUESTIONS???}\label{questions}
 
 \bookmarksetup{startatroot}
 

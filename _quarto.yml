@@ -43,7 +43,7 @@ format:
   html:
     theme: 
       light: [yeti, theme-light.scss]
-      dark: vapor
+      dark: darkly
     css: multilevel-workshop.css
     highlight-style: haddock
     lightbox: true

@@ -365,6 +365,7 @@ mixed outcome || country: || id: // unconditional model
 ```
 
 ##### R
+
 :::
 
 #### ICC
@@ -401,22 +402,6 @@ est store longitudinal // store estimates
 
 :::
 
-### Nice Table of Results
-
-::: {.panel-tabset group="language"}
-
-#### Stata
-
-```{stata, collectcode=TRUE}
-
-etable, estimates(crosssectional longitudinal) ///
-showstars showstarsnote /// show stars and note
-column(estimate) // column is modelname
-
-```
-####
-
-:::
 
 ## QUESTIONS??? {#majorsection}
 
