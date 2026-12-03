@@ -91,6 +91,12 @@ skimr::skim(simulated_multilevel_data)
 
 ### Spaghetti Plot
 
+::: {.callout-tip}
+#### Key Idea
+
+A spaghetti plot is an illustration of linear relationships across Level 2 units, in this case the relationship of parental `warmth` and `outcome` across `country`.
+:::
+
 ::: {.panel-tabset group="language"}
 
 #### Stata
@@ -100,12 +106,34 @@ skimr::skim(simulated_multilevel_data)
 
 spagplot outcome warmth, id(country) scheme(stcolor)
 
-graph export spagplot1.png, width(1000) replace
+graph export spagplot1.png, width(2000) replace
 
 ```
 
-![Spaghetti Plot of Outcome by Warmth by Country](spagplot1.png){width=50%}
+![Spaghetti Plot of Outcome by Warmth by Country](spagplot1.png){width=80%}
+
 #### R
+
+```{r}
+#| fig-cap: "Spaghetti Plot of Outcome by Warmth by Country"
+
+library(ggplot2)
+
+ggplot(simulated_multilevel_data,
+       aes(x = warmth,
+           y = outcome)) +
+  geom_smooth(aes(group = country, # country specific lines
+                  color = country), 
+              method = "lm",
+              se = FALSE) +
+  geom_smooth(method = "lm", 
+              size = 3,
+              color = "red",
+              SE = FALSE) +  # overall line
+  theme(legend.position = "none")
+
+```
+
 
 :::
 
