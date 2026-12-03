@@ -266,6 +266,14 @@ use "simulated_multilevel_longitudinal_data.dta", clear
 
 #### R
 
+```{r}
+
+library(haven)
+
+simulated_multilevel_longitudinal_data <- read_dta("simulated_multilevel_longitudinal_data.dta")
+
+```
+
 :::
 
 ### The Equation
@@ -291,6 +299,13 @@ summarize // descriptive statistics
 
 #### R
 
+```{r}
+#| skimr_include_summary = FALSE
+
+skimr::skim(simulated_multilevel_longitudinal_data)
+
+```
+
 :::
 
 ### Alternate Plot
@@ -302,19 +317,35 @@ summarize // descriptive statistics
 ```{stata, collectcode=FALSE}
 *| output: false
 
-encode id, generate(idNUMERIC) // numeric version of id
-	
-* spagplot outcome t if idNUMERIC <= 10, id(idNUMERIC) scheme(stcolor)
-	
-twoway (lfit outcome t) (scatter outcome t) if idNUMERIC <= 10, by(idNUMERIC) scheme(stcolor)
+mark mysubset in 1/30 // mark observations for inclusion 
 
-graph export spagplot2.png, width(1000) replace
+twoway (scatter outcome t) ///
+(lfit outcome t) ///
+if mysubset == 1, ///
+by(id) scheme(stcolor)
+
+graph export spagplot2.png, width(2000) replace
 
 ```
 
-![Alternate Plot of Outcome by Time by Individual; First 10 Observations](spagplot2.png){width=50%}
+![Alternate Plot of Outcome by Time by Individual; First 10 Observations](spagplot2.png){width=80%}
 
 #### R
+
+```{r}
+
+mysubset <- simulated_multilevel_longitudinal_data[1:30,] # rows 1 to 30
+
+ggplot(mysubset, 
+       aes(x = t,
+           y = outcome)) +
+  geom_point(color = "red") +
+  geom_smooth(method = "lm",
+              se = FALSE) +
+  xlim(1,3) +
+  facet_wrap(~id)
+
+```
 
 :::
 
