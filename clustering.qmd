@@ -111,6 +111,8 @@ ggplot(mydata,
   theme_minimal() +
   scale_color_viridis_d(name = "group")
 
+ggsave("clustering.png")
+
 ```
 
 ## Analyses

@@ -190,6 +190,8 @@ p0 +
        y = "psychological well-being") +
   scale_color_viridis_d()
 
+ggsave("multilevel-structure.png")
+
 ```
 
 These data are constructed to provide this kind of extreme example, but it easy to see how multilevel analysis may provide better answers than we would get if we ignored the grouped nature of the data.
