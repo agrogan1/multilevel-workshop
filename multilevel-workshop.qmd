@@ -1,5 +1,7 @@
 # Two Level Cross Sectional; And Three Level Longitudinal Models
 
+> "All models are wrong, but some are useful" [@Box1979].
+
 ```{r}
 #| output: false
 #| echo: false
