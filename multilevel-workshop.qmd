@@ -25,7 +25,6 @@ file.copy("../multilevel-thinking/simulate-and-analyze-multilevel-data/simulated
 
 ```
 
-
 ```{stata, collectcode=TRUE, echo=FALSE}
 
 clear all
@@ -33,6 +32,18 @@ clear all
 quietly: cd "/Users/agrogan/Desktop/GitHub/multilevel-workshop/"
 
 ```
+
+::: {.callout-tip}
+## p Values for MLM's in R
+
+I call `lmerTest` [@lmerTest] to provide p values for MLM's in R.
+
+```{r}
+
+library(lmerTest) # provide p values for MLM's
+
+```
+:::
 
 ## Cross Sectional Model
 
@@ -230,8 +241,6 @@ performance::icc(fit0) # ICC
 
 mixed outcome warmth physical_punishment identity i.intervention HDI || country: warmth // multilevel model
 
-est store crosssectional // store estimates
-
 ```
 
 #### R
@@ -248,7 +257,6 @@ fit1 <- lmer(outcome ~ warmth + physical_punishment +
 summary(fit1)
 
 ```
-
 
 :::
 
@@ -360,13 +368,24 @@ ggplot(mysubset,
 ##### Stata
 
 ```{stata, collectcode=TRUE}
-*| eval: false
+*| eval: true
 
 mixed outcome || country: || id: // unconditional model
 
 ```
 
 ##### R
+
+```{r}
+
+library(lme4)
+
+fit2_0 <- lmer(outcome ~ (1 | country/id), 
+               data = simulated_multilevel_longitudinal_data) 
+
+summary(fit2_0)
+
+```
 
 :::
 
@@ -384,9 +403,28 @@ estat icc
 
 ##### R
 
+```{r}
+
+library(performance) 
+
+performance::icc(fit2_0, # ICC
+                 by_group = TRUE) # return ICC for each level
+
+```
+
 :::
 	
 ### Conditional Model	
+
+::: {.callout-important}
+## Main Effects and Interactions
+
+An important clarification with regard to longitudinal models is that in longitudinal models, *main effects* estimate associations with the *intercept* of the growth trajectory while *interactions with time* estimate associations with the *slope* of the time trajectory.
+
+Therefore in the examples below, I explore the interaction of `warmth` with `time`.  
+
+In the Stata example, I prefix the terms of the interaction with `c.` to indicate that Stata should treat them as continuous.
+:::
 
 ::: {.panel-tabset group="language"}
 
@@ -394,13 +432,23 @@ estat icc
 
 ```{stata, collectcode=TRUE}
 
-mixed outcome t warmth physical_punishment i.identity i.intervention HDI || country: warmth || id: t // multilevel model
-
-est store longitudinal // store estimates
+mixed outcome c.t##c.warmth physical_punishment i.identity i.intervention HDI || country: || id:  // multilevel model
 
 ```
 
 #### R
+
+```{r}
+
+library(lme4)
+
+fit2 <- lmer(outcome ~ t * warmth + physical_punishment + 
+                 identity + intervention + HDI + (1 | country/id), 
+               data = simulated_multilevel_longitudinal_data) 
+
+summary(fit2)
+
+```
 
 :::
 
